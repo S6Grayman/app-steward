@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}App Steward{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a href="/">App Steward</a>
+    <nav aria-label="Primary"><a href="/catalog">Catalog</a> <a href="/media">Media</a> <a href="/accounts">Accounts</a> <a href="/operations">Operations</a></nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Fictional demo · read-only shell · no private application data</footer>
+</body>
+</html>

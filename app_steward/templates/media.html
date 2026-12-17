@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Media · App Steward{% endblock %}
+{% block content %}
+  <p class="eyebrow">Metadata-first review</p>
+  <h1>Media queue</h1>
+  <p>Only deliberate review actions may reveal media. The default queue exposes operational metadata, not private images.</p>
+  <table>
+    <thead><tr><th>ID</th><th>Reason</th><th>Audience</th><th>Size</th><th>Validation</th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr><td><code>{{ item.opaque_id }}</code></td><td>{{ item.reason }}</td><td>{{ item.audience }}</td><td>{{ item.byte_size }} bytes</td><td>{{ item.validation_state }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

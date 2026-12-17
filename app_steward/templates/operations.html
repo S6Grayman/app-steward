@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Operations · App Steward{% endblock %}
+{% block content %}
+  <p class="eyebrow">Operational posture</p>
+  <h1>Read-only by default</h1>
+  <p>No destructive actions are wired into the demo. Future writes must provide authorization, a before/after diff, explicit confirmation, an audit event, and a rollback path.</p>
+  <section>
+    <h2>Planned checks</h2>
+    <ul>
+      <li>Backup age and restore verification</li>
+      <li>Database and media storage</li>
+      <li>Orphaned-file detection</li>
+      <li>Release and schema version</li>
+      <li>Open support and review queues</li>
+    </ul>
+  </section>
+{% endblock %}

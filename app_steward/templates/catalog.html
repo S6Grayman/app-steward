@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Catalog · App Steward{% endblock %}
+{% block content %}
+  <p class="eyebrow">Reference-data governance</p>
+  <h1>Catalog workbench</h1>
+  <p><strong>Demo data:</strong> every record on this screen is fictional.</p>
+  <p>Batch workflow: Stage → validate → preview diff → apply.</p>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Maker</th><th>Category</th><th>Verification</th></tr></thead>
+    <tbody>
+      {% for record in records %}
+      <tr><td><code>{{ record.opaque_id }}</code></td><td>{{ record.name }}</td><td>{{ record.maker }}</td><td>{{ record.category }}</td><td>{{ record.verification }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

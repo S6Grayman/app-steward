@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  <p class="eyebrow">Operator workbench</p>
+  <h1>Maintain the application without turning maintenance into surveillance.</h1>
+  <p>Private content is never a default view. This demo contains fictional data only.</p>
+  <section aria-label="Work queues">
+    <article><strong>{{ counts.catalog_records }}</strong> catalog records</article>
+    <article><strong>{{ counts.account_summaries }}</strong> account summaries</article>
+    <article><strong>{{ counts.media_needing_review }}</strong> media item needs review</article>
+  </section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Accounts · App Steward{% endblock %}
+{% block content %}
+  <p class="eyebrow">Privacy-safe support</p>
+  <h1>Account summaries</h1>
+  <p>Exact account lookup is a deliberate support action. Contact details and private journal content are not included in this default view.</p>
+  <table>
+    <thead><tr><th>Opaque ID</th><th>Display name</th><th>State</th><th>Pours</th><th>Storage</th></tr></thead>
+    <tbody>
+      {% for account in accounts %}
+      <tr>
+        <td><code>{{ account.opaque_id }}</code></td>
+        <td>{{ account.display_name }}</td>
+        <td>{{ account.state }}</td>
+        <td>{{ account.pour_count }}</td>
+        <td>{{ account.storage_bytes }} bytes</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

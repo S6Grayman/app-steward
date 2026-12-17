@@ -1,0 +1,25 @@
+[project]
+name = "app-steward"
+version = "0.1.0"
+description = "A privacy-conscious operator workbench for small owner-operated Flask applications."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Earl Abbott" }]
+dependencies = ["Flask>=3.1,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.4,<9", "ruff>=0.14,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+app_steward = ["templates/*.html", "static/*.css"]
+
+[tool.ruff]
+line-length = 100
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
