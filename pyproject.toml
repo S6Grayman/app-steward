@@ -1,7 +1,7 @@
 [project]
 name = "app-steward"
 version = "0.1.0"
-description = "A privacy-conscious operator workbench for small owner-operated Flask applications."
+description = "An open-source, customizable control panel for operating connected software projects."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
