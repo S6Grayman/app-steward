@@ -1,6 +1,9 @@
 from flask import Flask, jsonify, render_template
 
 from app_steward.adapters.demo import DemoAdapter
+from app_steward.catalog_staging import stage_catalog_csv
+
+__all__ = ["create_app", "stage_catalog_csv"]
 
 
 def create_app(config=None, adapter=None):

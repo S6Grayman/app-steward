@@ -13,6 +13,8 @@ The roadmap is intentionally vertical. Real workflows should teach the abstracti
 
 ## 0.2 — Catalog governance
 
+First implemented slice: a read-only, in-memory CSV staging core with an explicit field declaration, exact-header validation, and deterministic `create` / `update` / `unchanged` previews. It has no upload route, apply command, real-data adapter, or audit sink yet.
+
 - Catalog schema declaration
 - Staged CSV/XLSX import
 - Validation and conflict reporting
