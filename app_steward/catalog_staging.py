@@ -31,6 +31,8 @@ def stage_catalog_csv(
     existing_by_identity: dict[str, dict[str, str]] = {}
     for row in existing_rows:
         identity = row[identity_field]
+        if not identity.strip():
+            raise ValueError("Blank identity in existing rows")
         if identity in existing_by_identity:
             raise ValueError(f"Duplicate identity in existing rows: {identity}")
         existing_by_identity[identity] = dict(row)
@@ -43,6 +45,8 @@ def stage_catalog_csv(
     for parsed_row in reader:
         after = {field: parsed_row[field] for field in fields}
         identity = after[identity_field]
+        if not identity.strip():
+            raise ValueError("Blank identity in staged CSV")
         if identity in seen_identities:
             raise ValueError(f"Duplicate identity in staged CSV: {identity}")
         seen_identities.add(identity)

@@ -56,7 +56,7 @@ def test_stage_catalog_csv_rejects_duplicate_identities_in_csv():
 
 
 def test_stage_catalog_csv_rejects_duplicate_blank_identities_in_csv():
-    with pytest.raises(ValueError, match=r"Duplicate identity in staged CSV") as caught:
+    with pytest.raises(ValueError, match=r"Blank identity in staged CSV$") as caught:
         app_steward.stage_catalog_csv(
             "id,name,maker\n,Blank One,Sample House\n,Blank Two,Other House\n",
             fields=("id", "name", "maker"),
@@ -82,3 +82,47 @@ def test_stage_catalog_csv_rejects_duplicate_identities_in_existing_rows():
     message = str(caught.value)
     assert "First Record" not in message
     assert "Second Record" not in message
+
+
+def test_stage_catalog_csv_rejects_empty_identity_in_csv():
+    with pytest.raises(ValueError, match=r"Blank identity in staged CSV$") as caught:
+        app_steward.stage_catalog_csv(
+            "id,name,maker\n,North Fork,Sample House\n",
+            fields=("id", "name", "maker"),
+            identity_field="id",
+            existing_rows=(),
+        )
+    assert "North Fork" not in str(caught.value)
+
+
+def test_stage_catalog_csv_rejects_whitespace_only_identity_in_csv():
+    with pytest.raises(ValueError, match=r"Blank identity in staged CSV$") as caught:
+        app_steward.stage_catalog_csv(
+            "id,name,maker\n   ,Lantern Rye,Sample House\n",
+            fields=("id", "name", "maker"),
+            identity_field="id",
+            existing_rows=(),
+        )
+    assert "Lantern Rye" not in str(caught.value)
+
+
+def test_stage_catalog_csv_rejects_empty_identity_in_existing_rows():
+    with pytest.raises(ValueError, match=r"Blank identity in existing rows$") as caught:
+        app_steward.stage_catalog_csv(
+            "id,name,maker\ncat_1,North Fork,Sample House\n",
+            fields=("id", "name", "maker"),
+            identity_field="id",
+            existing_rows=({"id": "", "name": "Orphan Record", "maker": "Sample House"},),
+        )
+    assert "Orphan Record" not in str(caught.value)
+
+
+def test_stage_catalog_csv_rejects_whitespace_only_identity_in_existing_rows():
+    with pytest.raises(ValueError, match=r"Blank identity in existing rows$") as caught:
+        app_steward.stage_catalog_csv(
+            "id,name,maker\ncat_1,North Fork,Sample House\n",
+            fields=("id", "name", "maker"),
+            identity_field="id",
+            existing_rows=({"id": "   ", "name": "Padded Record", "maker": "Sample House"},),
+        )
+    assert "Padded Record" not in str(caught.value)
