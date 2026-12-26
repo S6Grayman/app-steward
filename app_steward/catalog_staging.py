@@ -35,7 +35,7 @@ def stage_catalog_csv(
             raise ValueError("Blank identity in existing rows")
         if identity in existing_by_identity:
             raise ValueError(f"Duplicate identity in existing rows: {identity}")
-        existing_by_identity[identity] = dict(row)
+        existing_by_identity[identity] = {field: row[field] for field in fields}
     preview_rows = []
     reader = csv.DictReader(StringIO(csv_text))
     if tuple(reader.fieldnames or ()) != fields:
